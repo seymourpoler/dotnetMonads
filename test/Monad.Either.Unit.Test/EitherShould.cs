@@ -7,138 +7,138 @@ namespace Monad.Either.Unit.Test;
 public class EitherShould
 {
     [Fact]
-    public void Create_a_success_either()
+    public void Create_a_right_either()
     {
-        var result = Either<Error, Success>.Success(new Success());
+        var result = Either<Left, Right>.Right(new Right());
         
-        result.ShouldBeOfType<Either<Error, Success>>();
+        result.ShouldBeOfType<Either<Left, Right>>();
     }
     
     [Fact]
-    public void Throw_exception_when_binding_a_success_either_with_a_function_is_null()
+    public void Throw_exception_when_binding_a_right_either_with_a_function_is_null()
     {
-        var successEither = Either<Error, Success>.Success(new Success());
-        Func<Success, Either<Error, OtherSuccess>> onSuccess = null;
+        var rightEither = Either<Left, Right>.Right(new Right());
+        Func<Right, Either<Left, OtherRight>> onRight = null;
         
-        var action = () => { successEither.Bind(onSuccess); };
+        var action = () => { rightEither.Bind(onRight); };
 
         action.ShouldThrow<ArgumentNullException>();
     }
     
     [Fact]
-    public void Return_other_success_either_when_binding_with_a_function()
+    public void Return_other_right_either_when_binding_with_a_function()
     {
-        var successEither = Either<Error, Success>.Success(new Success());
+        var rightEither = Either<Left, Right>.Right(new Right());
         var wasExecuted = false;
-        Func<Success, Either<Error, OtherSuccess>> onSuccess = _ =>
+        Func<Right, Either<Left, OtherRight>> onRight = _ =>
         {
             wasExecuted = true;
-            return Either<Error, OtherSuccess>.Success(new OtherSuccess());
+            return Either<Left, OtherRight>.Right(new OtherRight());
         };
 
-        var result = successEither.Bind(onSuccess);
+        var result = rightEither.Bind(onRight);
 
-        result.ShouldBeOfType<Either<Error, OtherSuccess>>();
+        result.ShouldBeOfType<Either<Left, OtherRight>>();
         wasExecuted.ShouldBeTrue();
     }
     
     [Fact]
-    public void Throw_exception_when_mapping_a_success_either_with_a_function_is_null()
+    public void Throw_exception_when_mapping_a_right_either_with_a_function_is_null()
     {
-        var successEither = Either<Error, Success>.Success(new Success());
-        Func<Success, Thing> onSuccess = null;
-        Func<Error, Thing> onError = _ => new Thing();
+        var rightEither = Either<Left, Right>.Right(new Right());
+        Func<Right, Thing> onRight = null;
+        Func<Left, Thing> onLeft = _ => new Thing();
         
-        var action = () => { successEither.Map(onSuccess, onError); };
+        var action = () => { rightEither.Map(onRight, onLeft); };
 
         action.ShouldThrow<ArgumentNullException>();
     }
     
     [Fact]
-    public void Map_a_success_either_with_a_function()
+    public void Map_a_right_either_with_a_function()
     {
-        var successEither = Either<Error, Success>.Success(new Success());
+        var rightEither = Either<Left, Right>.Right(new Right());
         var wasExecuted = false;
-        Func<Success, Thing> onSuccess = _ =>
+        Func<Right, Thing> onRight = _ =>
         {
             wasExecuted = true;
             return new Thing();
         };
         
-        var result = successEither.Map(onSuccess, null);
+        var result = rightEither.Map(onRight, null);
 
         result.ShouldBeOfType<Thing>();
         wasExecuted.ShouldBeTrue();
     }
     
     [Fact]
-    public void Create_an_error_either()
+    public void Create_an_left_either()
     {
-        var result = Either<Error, Success>.Error(new Error());
+        var result = Either<Left, Right>.Left(new Left());
         
-        result.ShouldBeOfType<Either<Error, Success>>();
+        result.ShouldBeOfType<Either<Left, Right>>();
     }
     
     [Fact]
-    public void Throw_exception_when_binding_an_error_either_with_a_function_is_null()
+    public void Throw_exception_when_binding_an_left_either_with_a_function_is_null()
     {
-        var errorEither = Either<Error, Success>.Error(new Error());
-        Func<Success, Either<Error, OtherSuccess>> onSuccess = null;
+        var leftEither = Either<Left, Right>.Left(new Left());
+        Func<Right, Either<Left, OtherRight>> onLeft = null;
         
-        var action = () => { errorEither.Bind(onSuccess); };
+        var action = () => { leftEither.Bind(onLeft); };
 
         action.ShouldThrow<ArgumentNullException>();
     }
     
     [Fact]
-    public void Return_error_either_when_binding_with_a_function()
+    public void Return_left_either_when_binding_with_a_function()
     {
-        var successEither = Either<Error, Success>.Error(new Error());
+        var leftEither = Either<Left, Right>.Left(new Left());
         var wasExecuted = false;
-        Func<Success, Either<Error, OtherSuccess>> onError = _ =>
+        Func<Right, Either<Left, OtherRight>> onLeft = _ =>
         {
             wasExecuted = true;
-            return Either<Error, OtherSuccess>.Success(new OtherSuccess());
+            return Either<Left, OtherRight>.Right(new OtherRight());
         };
 
-        var result = successEither.Bind(onError);
+        var result = leftEither.Bind(onLeft);
 
-        result.ShouldBeOfType<Either<Error, OtherSuccess>>();
+        result.ShouldBeOfType<Either<Left, OtherRight>>();
         wasExecuted.ShouldBeFalse();
     }
     
     [Fact]
     public void Throw_exception_when_mapping_a_error_either_with_a_function_is_null()
     {
-        var successEither = Either<Error, Success>.Error(new Error());
-        Func<Success, Thing> onSuccess = null;
-        Func<Error, Thing> onError = null;
+        var leftEither = Either<Left, Right>.Left(new Left());
+        Func<Right, Thing> onRight = null;
+        Func<Left, Thing> onLeft = null;
         
-        var action = () => { successEither.Map(onSuccess, onError); };
+        var action = () => { leftEither.Map(onRight, onLeft); };
 
         action.ShouldThrow<ArgumentNullException>();
     }
     
     [Fact]
-    public void Map_an_error_either_with_a_function()
+    public void Map_an_left_either_with_a_function()
     {
-        var successEither = Either<Error, Success>.Error(new Error());
+        var leftEither = Either<Left, Right>.Left(new Left());
         var wasExecuted = false;
-        Func<Success, Thing> onSuccess = null;
-        Func<Error, Thing> onError = _ =>
+        Func<Right, Thing> onRight = null;
+        Func<Left, Thing> onLeft = _ =>
         {
             wasExecuted = true;
             return new Thing();
         };
         
-        var result = successEither.Map(onSuccess, onError);
+        var result = leftEither.Map(onRight, onLeft);
 
         result.ShouldBeOfType<Thing>();
         wasExecuted.ShouldBeTrue();
     }
     
-    internal class OtherSuccess {}
-    internal class Success {}
-    internal class Error {}
+    internal class OtherRight {}
+    internal class Right {}
+    internal class Left {}
     internal class Thing{}
 }
