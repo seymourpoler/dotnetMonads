@@ -6,7 +6,7 @@ namespace Monad.Maybe.Unit.Test;
 public class MaybeShould
 {
     [Fact]
-    public void return_maybe_with_null_from_static_factory()
+    public void Return_maybe_with_null_from_static_factory()
     {
         var result = Maybe<string>.Of(null);
 
@@ -14,7 +14,7 @@ public class MaybeShould
     }
 
     [Fact]
-    public void return_maybe_with_value_from_static_factory()
+    public void Return_maybe_with_value_from_static_factory()
     {
         var result = Maybe<string>.Of("some value");
 

@@ -7,7 +7,7 @@ namespace Monad.Maybe.Unit.Test;
 public class JustShould
 {
     [Fact]
-    public void throws_exception_when_function__is_null()
+    public void Throws_exception_when_function__is_null()
     {
         var mayBe = Just<string>.Of("some value");
         Func<string, IMaybe<bool>> function = null;
@@ -18,7 +18,7 @@ public class JustShould
     }
 
     [Fact]
-    public void bind_with_value()
+    public void Bind_with_value()
     {
         var mayBe = Just<string>.Of("some value");
 
@@ -28,7 +28,7 @@ public class JustShould
     }
 
     [Fact]
-    public void throw_exception_when_mapping_with_null_function()
+    public void Throw_exception_when_mapping_with_null_function()
     {
         var mayBe = Just<string>.Of("some value");
         Func<string, bool> function = null;
@@ -39,7 +39,7 @@ public class JustShould
     }
 
     [Fact]
-    public void return_value_in_Mapping()
+    public void Return_value_in_Mapping()
     {
         var mayBe = Just<string>.Of("some value");
         Func<string, bool> function = (value) => value.Contains("some");

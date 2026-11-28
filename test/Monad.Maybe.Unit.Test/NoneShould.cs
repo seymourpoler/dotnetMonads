@@ -7,7 +7,7 @@ namespace Monad.Maybe.Unit.Test;
 public class NoneShould
 {
     [Fact]
-    public void throw_exception_when_binding_with_a_function_which_is_null()
+    public void Throw_exception_when_binding_with_a_function_which_is_null()
     {
         var mayBe = None<string>.Of();
         Func<string, IMaybe<bool>> function = null;
@@ -18,7 +18,7 @@ public class NoneShould
     }
 
     [Fact]
-    public void bind_with_optional_when_has_no_value()
+    public void Bind_with_optional_when_has_no_value()
     {
         var mayBe = None<string>.Of();
 
@@ -28,9 +28,9 @@ public class NoneShould
     }
 
     [Fact]
-    public void throw_exception_when_function_without_maybe_is_null()
+    public void Throw_exception_when_function_without_maybe_is_null()
     {
-        var mayBe = None<string>.Of();
+        var mayBe = Maybe<string>.None;
         Func<string, IMaybe<bool>> function = null;
         var action = () => { mayBe.Bind(function); };
 
@@ -38,7 +38,7 @@ public class NoneShould
     }
 
     [Fact]
-    public void bind_without_optional_when_has_no_value()
+    public void Bind_without_optional_when_has_no_value()
     {
         var mayBe = None<string>.Of();
 
@@ -48,19 +48,19 @@ public class NoneShould
     }
 
     [Fact]
-    public void throws_exception_when_mapping_with_a_function_which_is_null()
+    public void Throw_exception_when_mapping_with_a_function_which_is_null()
     {
         var mayBe = None<string>.Of();
         Func<string, string> functionWithValue = null;
         Func<string> functionWithoutValue = null;
 
-        var action = () => { mayBe.Map<string>(value => value, null); };
+        var action = () => { mayBe.Map(value => value, null); };
 
         action.ShouldThrow<ArgumentNullException>();
     }
 
     [Fact]
-    public void mapping_with_a_function_which_is_null()
+    public void Mapping_with_a_function_which_is_null()
     {
         var mayBe = None<string>.Of();
 

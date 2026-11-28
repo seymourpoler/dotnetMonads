@@ -7,7 +7,7 @@ namespace Monad.Either.Unit.Test;
 public class EitherShould
 {
     [Fact]
-    public void create_a_success_either()
+    public void Create_a_success_either()
     {
         var result = Either<Error, Success>.Success(new Success());
         
@@ -15,7 +15,7 @@ public class EitherShould
     }
     
     [Fact]
-    public void throw_exception_when_binding_a_success_either_with_a_function_is_null()
+    public void Throw_exception_when_binding_a_success_either_with_a_function_is_null()
     {
         var successEither = Either<Error, Success>.Success(new Success());
         Func<Success, Either<Error, OtherSuccess>> onSuccess = null;
@@ -26,7 +26,7 @@ public class EitherShould
     }
     
     [Fact]
-    public void return_other_success_either_when_binding_with_a_function()
+    public void Return_other_success_either_when_binding_with_a_function()
     {
         var successEither = Either<Error, Success>.Success(new Success());
         var wasExecuted = false;
@@ -43,7 +43,7 @@ public class EitherShould
     }
     
     [Fact]
-    public void throw_exception_when_mapping_a_success_either_with_a_function_is_null()
+    public void Throw_exception_when_mapping_a_success_either_with_a_function_is_null()
     {
         var successEither = Either<Error, Success>.Success(new Success());
         Func<Success, Thing> onSuccess = null;
@@ -55,7 +55,7 @@ public class EitherShould
     }
     
     [Fact]
-    public void map_a_success_either_with_a_function()
+    public void Map_a_success_either_with_a_function()
     {
         var successEither = Either<Error, Success>.Success(new Success());
         var wasExecuted = false;
@@ -72,7 +72,7 @@ public class EitherShould
     }
     
     [Fact]
-    public void create_an_error_either()
+    public void Create_an_error_either()
     {
         var result = Either<Error, Success>.Error(new Error());
         
@@ -80,7 +80,7 @@ public class EitherShould
     }
     
     [Fact]
-    public void throw_exception_when_binding_an_error_either_with_a_function_is_null()
+    public void Throw_exception_when_binding_an_error_either_with_a_function_is_null()
     {
         var errorEither = Either<Error, Success>.Error(new Error());
         Func<Success, Either<Error, OtherSuccess>> onSuccess = null;
@@ -91,7 +91,7 @@ public class EitherShould
     }
     
     [Fact]
-    public void return_error_either_when_binding_with_a_function()
+    public void Return_error_either_when_binding_with_a_function()
     {
         var successEither = Either<Error, Success>.Error(new Error());
         var wasExecuted = false;
@@ -108,7 +108,7 @@ public class EitherShould
     }
     
     [Fact]
-    public void throw_exception_when_mapping_a_error_either_with_a_function_is_null()
+    public void Throw_exception_when_mapping_a_error_either_with_a_function_is_null()
     {
         var successEither = Either<Error, Success>.Error(new Error());
         Func<Success, Thing> onSuccess = null;
@@ -120,7 +120,7 @@ public class EitherShould
     }
     
     [Fact]
-    public void map_an_error_either_with_a_function()
+    public void Map_an_error_either_with_a_function()
     {
         var successEither = Either<Error, Success>.Error(new Error());
         var wasExecuted = false;
