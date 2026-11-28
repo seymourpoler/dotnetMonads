@@ -13,6 +13,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\..\src\Monad.Maybe\Monad.Maybe.csproj" />
+      <ProjectReference Include="..\..\src\Monad.Shared\Monad.Shared.csproj" />
     </ItemGroup>
 
 </Project>

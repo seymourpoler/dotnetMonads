@@ -12,6 +12,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monad.Either", "src\Monad.E
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monad.Either.Unit.Test", "test\Monad.Either.Unit.Test\Monad.Either.Unit.Test.csproj", "{3EC088BC-1296-4355-B9C1-2ACB289FC560}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monad.Shared", "src\Monad.Shared\Monad.Shared.csproj", "{886175A6-DFCA-49B6-B298-539133572E8F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -22,6 +24,7 @@ Global
 		{DAFE5E6A-8C15-4452-BA08-059480560146} = {81222FD2-A6FA-4F61-B169-10139300D293}
 		{6793F082-A473-41EB-AF53-469466219B39} = {1EC17439-7C68-4235-A78E-2B36E96493E4}
 		{3EC088BC-1296-4355-B9C1-2ACB289FC560} = {81222FD2-A6FA-4F61-B169-10139300D293}
+		{886175A6-DFCA-49B6-B298-539133572E8F} = {1EC17439-7C68-4235-A78E-2B36E96493E4}
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{6455491E-7A82-4AA0-BFC2-626BBC5B9E24}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -40,5 +43,9 @@ Global
 		{3EC088BC-1296-4355-B9C1-2ACB289FC560}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3EC088BC-1296-4355-B9C1-2ACB289FC560}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3EC088BC-1296-4355-B9C1-2ACB289FC560}.Release|Any CPU.Build.0 = Release|Any CPU
+		{886175A6-DFCA-49B6-B298-539133572E8F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{886175A6-DFCA-49B6-B298-539133572E8F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{886175A6-DFCA-49B6-B298-539133572E8F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{886175A6-DFCA-49B6-B298-539133572E8F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

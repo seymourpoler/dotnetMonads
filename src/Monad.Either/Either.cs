@@ -1,6 +1,6 @@
-using System;
+using Monad.Shared;
 
-namespace Monad.Maybe;
+namespace Monad.Either;
 
 public sealed class Either<TError, TSuccess>
 {

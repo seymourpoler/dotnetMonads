@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Monad.Maybe\Monad.Either.csproj" />
+    <ProjectReference Include="..\..\src\Monad.Either\Monad.Either.csproj" />
   </ItemGroup>
 
 </Project>

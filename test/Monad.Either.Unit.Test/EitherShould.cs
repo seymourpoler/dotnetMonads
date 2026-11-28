@@ -1,3 +1,5 @@
+using System;
+using Shouldly;
 using Xunit;
 
 namespace Monad.Either.Unit.Test;
@@ -21,7 +23,6 @@ public class EitherShould
         var action = () => { successEither.Bind(onSuccess); };
 
         action.ShouldThrow<ArgumentNullException>();
-        
     }
     
     [Fact]
@@ -51,7 +52,6 @@ public class EitherShould
         var action = () => { successEither.Map(onSuccess, onError); };
 
         action.ShouldThrow<ArgumentNullException>();
-        
     }
     
     [Fact]
@@ -69,7 +69,6 @@ public class EitherShould
 
         result.ShouldBeOfType<Thing>();
         wasExecuted.ShouldBeTrue();
-
     }
     
     [Fact]
@@ -89,7 +88,6 @@ public class EitherShould
         var action = () => { errorEither.Bind(onSuccess); };
 
         action.ShouldThrow<ArgumentNullException>();
-        
     }
     
     [Fact]
@@ -119,7 +117,6 @@ public class EitherShould
         var action = () => { successEither.Map(onSuccess, onError); };
 
         action.ShouldThrow<ArgumentNullException>();
-        
     }
     
     [Fact]
@@ -140,8 +137,8 @@ public class EitherShould
         wasExecuted.ShouldBeTrue();
     }
     
-    class OtherSuccess {}
-    class Success {}
-    class Error {}
-    class Thing{}
+    internal class OtherSuccess {}
+    internal class Success {}
+    internal class Error {}
+    internal class Thing{}
 }
