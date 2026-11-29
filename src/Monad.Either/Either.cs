@@ -28,11 +28,13 @@ public sealed class Either<TLeft, TRight>
         return new Either<TLeft, TRight>(left);
     }
     
-    public Either<TLeft, TOtherRight> Bind<TOtherRight>(Func<TRight,Either<TLeft, TOtherRight>> onRight)
+    public Either<TLeft, TOtherRight> Bind<TOtherRight>(Func<TRight, Either<TLeft, TOtherRight>> onRight)
     {
         Checker.Null<ArgumentNullException>(onRight);
-        if(right is null) 
-                return Either<TLeft, TOtherRight>.Left(left);
+        if(right is null)
+        {
+            return Either<TLeft, TOtherRight>.Left(left);
+        }
         return onRight(right);
     }
 
