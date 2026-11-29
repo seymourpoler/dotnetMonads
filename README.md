@@ -4,20 +4,20 @@
 A simple implementation of monads in csharp, 
 
 # Monad.Maybe
-Create Monad from:
+Create Monad from
 ```c#
 	Maybe<string>.Of("Hello")
 ```
 Return value or another element
 ```c#
 	var result = Maybe<string>.Of("Hello")
-			    .match(() => "bye", null);
+		.match(() => "bye", null);
 ```
 Simple string tokenizer
 ```c#
 	var result = Maybe<string>.Of("Hello")
-			    .Bind<List<string>> (y => y.Split(' ').ToList<string>())
-			    .Match(x => x, _ => new List<string>());
+		.Bind<List<string>> (y => y.Split(' ').ToList<string>())
+		.Match(x => x, _ => new List<string>());
 ```
 # Monad.Either
 Create Monad from:
@@ -25,3 +25,12 @@ Create Monad from:
 Either<Left, Right>.Right(new Right());
 Either<Left, Right>.Left(new Left());
 ```
+Return value or another element
+```csharp
+return Either<Left, Right>.Right(new Right())
+		.Map(
+			onLeft: _ => Ko(),
+			onright: _ => Ok()
+		);
+```
+
