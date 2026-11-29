@@ -7,7 +7,7 @@ namespace Monad.Maybe.Unit.Test;
 public class JustShould
 {
     [Fact]
-    public void Throws_exception_when_function__is_null()
+    public void Throws_exception_when_function_is_null()
     {
         var mayBe = Just<string>.Of("some value");
         Func<string, IMaybe<bool>> function = null;
