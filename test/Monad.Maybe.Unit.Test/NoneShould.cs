@@ -48,23 +48,23 @@ public class NoneShould
     }
 
     [Fact]
-    public void Throw_exception_when_mapping_with_a_function_which_is_null()
+    public void Throw_exception_when_matching_with_a_function_which_is_null()
     {
         var mayBe = None<string>.Of();
         Func<string, string> functionWithValue = null;
         Func<string> functionWithoutValue = null;
 
-        var action = () => { mayBe.Map(value => value, null); };
+        var action = () => { mayBe.Match(value => value, null); };
 
         action.ShouldThrow<ArgumentNullException>();
     }
 
     [Fact]
-    public void Mapping_with_a_function_which_is_null()
+    public void Matching_with_a_function_which_is_null()
     {
         var mayBe = None<string>.Of();
 
-        var result = mayBe.Map(null, () => true);
+        var result = mayBe.Match(null, () => true);
 
         result.ShouldBe(true);
     }

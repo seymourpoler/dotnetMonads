@@ -43,19 +43,19 @@ public class EitherShould
     }
     
     [Fact]
-    public void Throw_exception_when_mapping_a_right_either_with_a_function_is_null()
+    public void Throw_exception_when_matching_a_right_either_with_a_function_is_null()
     {
         var rightEither = Either<Left, Right>.Right(new Right());
         Func<Right, Thing> onRight = null;
         Func<Left, Thing> onLeft = _ => new Thing();
         
-        var action = () => { rightEither.Map(onRight, onLeft); };
+        var action = () => { rightEither.Match(onRight, onLeft); };
 
         action.ShouldThrow<ArgumentNullException>();
     }
     
     [Fact]
-    public void Map_a_right_either_with_a_function()
+    public void Match_a_right_either_with_a_function()
     {
         var rightEither = Either<Left, Right>.Right(new Right());
         var wasExecuted = false;
@@ -65,7 +65,7 @@ public class EitherShould
             return new Thing();
         };
         
-        var result = rightEither.Map(onRight, null);
+        var result = rightEither.Match(onRight, null);
 
         result.ShouldBeOfType<Thing>();
         wasExecuted.ShouldBeTrue();
@@ -108,19 +108,19 @@ public class EitherShould
     }
     
     [Fact]
-    public void Throw_exception_when_mapping_a_error_either_with_a_function_is_null()
+    public void Throw_exception_when_matching_an_error_either_with_a_function_is_null()
     {
         var leftEither = Either<Left, Right>.Left(new Left());
         Func<Right, Thing> onRight = null;
         Func<Left, Thing> onLeft = null;
         
-        var action = () => { leftEither.Map(onRight, onLeft); };
+        var action = () => { leftEither.Match(onRight, onLeft); };
 
         action.ShouldThrow<ArgumentNullException>();
     }
     
     [Fact]
-    public void Map_an_left_either_with_a_function()
+    public void Match_a_left_either_with_a_function()
     {
         var leftEither = Either<Left, Right>.Left(new Left());
         var wasExecuted = false;
@@ -131,7 +131,7 @@ public class EitherShould
             return new Thing();
         };
         
-        var result = leftEither.Map(onRight, onLeft);
+        var result = leftEither.Match(onRight, onLeft);
 
         result.ShouldBeOfType<Thing>();
         wasExecuted.ShouldBeTrue();

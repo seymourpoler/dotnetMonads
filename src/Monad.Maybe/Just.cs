@@ -24,7 +24,7 @@ public sealed record Just<T> : IMaybe<T>
         return function.Invoke(value);
     }
 
-    public TResult Map<TResult>(Func<T, TResult> onWithValue, Func<TResult> onWithoutValue)
+    public TResult Match<TResult>(Func<T, TResult> onWithValue, Func<TResult> onWithoutValue)
     {
         Checker.Null<ArgumentNullException>(onWithValue);
 
