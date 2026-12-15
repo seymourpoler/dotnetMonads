@@ -17,7 +17,7 @@ public sealed record None<T> : IMaybe<T>
         return None<TResult>.Of();
     }
 
-    public TResult Map<TResult>(Func<T, TResult> onWithValue, Func<TResult> onWithoutValue)
+    public TResult Match<TResult>(Func<T, TResult> onWithValue, Func<TResult> onWithoutValue)
     {
         Checker.Null<ArgumentNullException>(onWithoutValue);
 

@@ -11,7 +11,7 @@ Create Monad from
 Return value or another element
 ```c#
 	var result = Maybe<string>.Of("Hello")
-		.match(() => "bye", null);
+		.Match(() => "bye", null);
 ```
 Simple string tokenizer
 ```c#
@@ -28,9 +28,9 @@ Either<Left, Right>.Left(new Left());
 Return value or another element
 ```csharp
 return Either<Left, Right>.Right(new Right())
-		.Map(
+		.Match(
 			onLeft: _ => Ko(),
-			onright: _ => Ok()
+			onRight: _ => Ok()
 		);
 ```
 

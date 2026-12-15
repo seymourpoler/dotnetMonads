@@ -28,23 +28,23 @@ public class JustShould
     }
 
     [Fact]
-    public void Throw_exception_when_mapping_with_null_function()
+    public void Throw_exception_when_matching_with_null_function()
     {
         var mayBe = Just<string>.Of("some value");
         Func<string, bool> function = null;
 
-        var action = () => { mayBe.Map(function, null); };
+        var action = () => { mayBe.Match(function, null); };
 
         action.ShouldThrow<ArgumentNullException>();
     }
 
     [Fact]
-    public void Return_value_in_Mapping()
+    public void Return_value_in_Matching()
     {
         var mayBe = Just<string>.Of("some value");
         Func<string, bool> function = (value) => value.Contains("some");
 
-        var result = mayBe.Map(function, null);
+        var result = mayBe.Match(function, null);
 
         result.ShouldBeTrue();
     }

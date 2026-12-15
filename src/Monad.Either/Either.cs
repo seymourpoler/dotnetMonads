@@ -38,7 +38,7 @@ public sealed class Either<TLeft, TRight>
         return onRight(right);
     }
 
-    public TResult Map<TResult>(Func<TRight,TResult> onRight, Func<TLeft,TResult> onLeft)
+    public TResult Match<TResult>(Func<TRight,TResult> onRight, Func<TLeft,TResult> onLeft)
     {
         if (left is null)
         {
