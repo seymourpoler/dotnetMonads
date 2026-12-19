@@ -8,20 +8,28 @@ namespace Monad.Either.Unit.Test;
 
 public class EitherLinqShould
 {
+    private readonly User user;
+    private readonly Product product;
+    private readonly EventBus bus;
+
+    public EitherLinqShould()
+    {
+        user = new User { Email = "user@example.com", Price = 10 };
+        product = new Product { Id = Guid.NewGuid(), Name = "Product", Price = 25 };
+        bus = new EventBus();
+    }
+
     [Fact]
     public async Task Run_a_query_with_async_either_steps()
     {
-        var bus = new EventBus();
         var savedPurchases = 0;
-        var user = new User { Email = "user@example.com", Price = 10 };
-        var product = new Product { Id = Guid.NewGuid(), Name = "Product", Price = 25 };
 
         var result = await (
             from foundUser in FindUserAsync(user).ToAsync()
             from foundProduct in FindProductAsync(product).ToAsync()
             from purchase in Purchase.Create(foundUser, foundProduct).ToAsync()
             from saved in SavePurchaseAsync(() => savedPurchases++).ToAsync()
-            from _ in PublishPurchaseCreated(bus, foundProduct, purchase).ToAsync()
+            from _ in PublishPurchaseCreated(foundProduct, purchase).ToAsync()
             select saved
         );
 
@@ -39,33 +47,29 @@ public class EitherLinqShould
     public async Task Stop_a_query_when_a_step_returns_left()
     {
         var error = new Error { Message = "product not found" };
-        var user = new User { Email = "user@example.com", Price = 10 };
-        var productLookups = 0;
-        var savedPurchases = 0;
-        var bus = new EventBus();
+        var numberOfProducts = 0;
+        var numberOfsavedPurchases = 0;
 
         var result = await (
             from foundUser in FindUserAsync(user).ToAsync()
-            from foundProduct in FindProductAsync(error, () => productLookups++).ToAsync()
+            from foundProduct in FindProductAsync(error, () => numberOfProducts++).ToAsync()
             from purchase in Purchase.Create(foundUser, product: null).ToAsync()
-            from saved in SavePurchaseAsync(() => savedPurchases++).ToAsync()
-            from _ in PublishPurchaseCreated(bus, product: null, purchase).ToAsync()
+            from saved in SavePurchaseAsync(() => numberOfsavedPurchases++).ToAsync()
+            from _ in PublishPurchaseCreated(product: null, purchase).ToAsync()
             select saved
         );
 
         result.Match(
             onRight: _ => false,
             onLeft: left => left == error).ShouldBeTrue();
-        productLookups.ShouldBe(1);
-        savedPurchases.ShouldBe(0);
+        numberOfProducts.ShouldBe(1);
+        numberOfsavedPurchases.ShouldBe(0);
         bus.Published.Count.ShouldBe(0);
     }
 
     [Fact]
     public async Task Run_a_query_mixing_async_and_sync_either_steps()
     {
-        var user = new User { Email = "user@example.com", Price = 10 };
-        var product = new Product { Id = Guid.NewGuid(), Name = "Product", Price = 25 };
         var savedPurchases = 0;
 
         var result = await (
@@ -85,8 +89,6 @@ public class EitherLinqShould
     [Fact]
     public async Task Select_a_value_from_an_async_either()
     {
-        var user = new User { Email = "user@example.com", Price = 10 };
-
         var result = await FindUserAsync(user).Select(foundUser => foundUser.Email);
 
         result.Match(
@@ -110,20 +112,17 @@ public class EitherLinqShould
         return Either<Error, Product>.Left(error);
     }
 
-    private static async Task<Either<Error, Unit>> SavePurchaseAsync(Action onSave)
+    private static async Task<Either<Error, Return>> SavePurchaseAsync(Action onSave)
     {
         onSave();
-        return Either<Error, Unit>.Right(Unit.Default);
+        return Either<Error, Return>.Right(Return.Default);
     }
 
-    private static async Task<Either<Error, Unit>> PublishPurchaseCreated(
-        EventBus bus,
-        Product product,
-        Purchase purchase)
+    private async Task<Either<Error, Return>> PublishPurchaseCreated(Product product, Purchase purchase)
     {
         if (product is null)
         {
-            return Either<Error, Unit>.Left(new Error { Message = "missing product" });
+            return Either<Error, Return>.Left(new Error { Message = "missing product" });
         }
 
         bus.Published.Add(new PurchaseCreated
@@ -134,8 +133,7 @@ public class EitherLinqShould
             CreatedAtUtc = purchase.CreatedAtUtc
         });
 
-        await Task.CompletedTask;
-        return Either<Error, Unit>.Right(Unit.Default);
+        return Either<Error, Return>.Right(Return.Default);
     }
 
     private class Error
@@ -195,8 +193,8 @@ public class EitherLinqShould
         public List<PurchaseCreated> Published { get; } = new();
     }
 
-    private class Unit
+    public interface Bus
     {
-        public static Unit Default { get; } = new();
+        Task PublishAsync<T>(T message);
     }
 }
