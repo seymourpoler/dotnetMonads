@@ -33,9 +33,7 @@ public class EitherLinqShould
             select saved
         );
 
-        result.Match(
-            onRight: _ => true,
-            onLeft: _ => false).ShouldBeTrue();
+        result.Match(onRight: _ => true, onLeft: _ => false).ShouldBeTrue();
         savedPurchases.ShouldBe(1);
         bus.Published.Count.ShouldBe(1);
         bus.Published[0].Email.ShouldBe(user.Email);
@@ -59,9 +57,7 @@ public class EitherLinqShould
             select saved
         );
 
-        result.Match(
-            onRight: _ => false,
-            onLeft: left => left == error).ShouldBeTrue();
+        result.Match(onRight: _ => false, onLeft: left => left == error).ShouldBeTrue();
         numberOfProducts.ShouldBe(1);
         numberOfsavedPurchases.ShouldBe(0);
         bus.Published.Count.ShouldBe(0);
@@ -80,9 +76,7 @@ public class EitherLinqShould
             select saved
         );
 
-        result.Match(
-            onRight: _ => true,
-            onLeft: _ => false).ShouldBeTrue();
+        result.Match(onRight: _ => true, onLeft: _ => false).ShouldBeTrue();
         savedPurchases.ShouldBe(1);
     }
 
@@ -91,9 +85,7 @@ public class EitherLinqShould
     {
         var result = await FindUserAsync(user).Select(foundUser => foundUser.Email);
 
-        result.Match(
-            onRight: email => { email.ShouldBe(user.Email); return true; },
-            onLeft: _ => false).ShouldBeTrue();
+        result.Match(onRight: email => email == user.Email, onLeft: _ => false).ShouldBeTrue();
     }
 
     private static async Task<Either<Error, User>> FindUserAsync(User user)
@@ -114,7 +106,7 @@ public class EitherLinqShould
 
     private static async Task<Either<Error, Return>> SavePurchaseAsync(Action onSave)
     {
-        onSave();
+        onSave.Invoke();
         return Either<Error, Return>.Right(Return.Default);
     }
 
