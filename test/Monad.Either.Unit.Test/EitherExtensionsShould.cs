@@ -80,12 +80,12 @@ public class EitherExtensionsShould
         var either = Task.FromResult(Either<string, int>.Right(2));
 
         var result = await either.SelectMany(
-            bind: value =>
+            onLeft: value =>
             {
                 aValue = value;
                 return Task.FromResult(Either<string, int>.Right(3));
             },
-            project: (left, right) => left + right);
+            onRight: (left, right) => left + right);
 
         aValue.ShouldBe(2);
         result.Match(
@@ -100,12 +100,12 @@ public class EitherExtensionsShould
         var either = Task.FromResult(Either<string, int>.Left("error"));
 
         var result = await either.SelectMany(
-            bind: value =>
+            onLeft: value =>
             {
                 wasExecuted = true;
                 return Task.FromResult(Either<string, int>.Right(value + 1));
             },
-            project: (left, right) => left + right);
+            onRight: (left, right) => left + right);
 
         wasExecuted.ShouldBeFalse();
         result.Match(
@@ -119,8 +119,8 @@ public class EitherExtensionsShould
         var either = Task.FromResult(Either<string, int>.Right(2));
 
         var result = await either.SelectMany(
-            bind: _ => Task.FromResult(Either<string, int>.Left("next error")),
-            project: (left, right) => left + right);
+            onLeft: _ => Task.FromResult(Either<string, int>.Left("next error")),
+            onRight: (left, right) => left + right);
 
         result.Match(
             onRight: _ => false,
@@ -134,12 +134,12 @@ public class EitherExtensionsShould
         var either = Task.FromResult(Either<string, int>.Right(2));
 
         var result = await either.SelectMany(
-            bind: value =>
+            onLeft: value =>
             {
                 boundValue = value;
                 return Either<string, int>.Right(3);
             },
-            project: (left, right) => left + right);
+            onRight: (left, right) => left + right);
 
         boundValue.ShouldBe(2);
         result.Match(
@@ -154,12 +154,12 @@ public class EitherExtensionsShould
         var either = Task.FromResult(Either<string, int>.Left("error"));
 
         var result = await either.SelectMany(
-            bind: value =>
+            onLeft: value =>
             {
                 wasExecuted = true;
                 return Either<string, int>.Right(value + 1);
             },
-            project: (left, right) => left + right);
+            onRight: (left, right) => left + right);
 
         wasExecuted.ShouldBeFalse();
         result.Match(
@@ -173,8 +173,8 @@ public class EitherExtensionsShould
         var either = Task.FromResult(Either<string, int>.Right(2));
 
         var result = await either.SelectMany(
-            bind: _ => Either<string, int>.Left("next error"),
-            project: (left, right) => left + right);
+            onLeft: _ => Either<string, int>.Left("next error"),
+            onRight: (left, right) => left + right);
 
         result.Match(
             onRight: _ => false,
