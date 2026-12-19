@@ -5,9 +5,9 @@ namespace Monad.Either;
 
 public sealed class Left<TLeft, TRight>(TLeft left) : IEither<TLeft, TRight>
 {
-    public IEither<TLeft, TOtherRight> Bind<TOtherRight>(Func<TRight, IEither<TLeft, TOtherRight>> onRight)
+    public IEither<TLeft, TOtherRight> Bind<TOtherRight>(Func<TRight, IEither<TLeft, TOtherRight>> function)
     {
-        Checker.Null<ArgumentNullException>(onRight);
+        Checker.Null<ArgumentNullException>(function);
         return new Left<TLeft, TOtherRight>(left);
     }
 

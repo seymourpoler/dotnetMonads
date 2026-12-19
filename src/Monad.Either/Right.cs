@@ -5,10 +5,10 @@ namespace Monad.Either;
 
 public sealed class Right<TLeft, TRight>(TRight right) : IEither<TLeft, TRight>
 {
-    public IEither<TLeft, TOtherRight> Bind<TOtherRight>(Func<TRight, IEither<TLeft, TOtherRight>> onRight)
+    public IEither<TLeft, TOtherRight> Bind<TOtherRight>(Func<TRight, IEither<TLeft, TOtherRight>> function)
     {
-        Checker.Null<ArgumentNullException>(onRight);
-        return onRight.Invoke(right);
+        Checker.Null<ArgumentNullException>(function);
+        return function.Invoke(right);
     }
 
     public TResult Match<TResult>(Func<TRight, TResult> onRight, Func<TLeft, TResult> onLeft)
