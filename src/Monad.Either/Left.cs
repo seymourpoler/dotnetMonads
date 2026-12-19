@@ -1,0 +1,19 @@
+using System;
+using Monad.Shared;
+
+namespace Monad.Either;
+
+public sealed class Left<TLeft, TRight>(TLeft left) : IEither<TLeft, TRight>
+{
+    public IEither<TLeft, TOtherRight> Bind<TOtherRight>(Func<TRight, IEither<TLeft, TOtherRight>> onRight)
+    {
+        Checker.Null<ArgumentNullException>(onRight);
+        return new Left<TLeft, TOtherRight>(left);
+    }
+
+    public TResult Match<TResult>(Func<TRight, TResult> onRight, Func<TLeft, TResult> onLeft)
+    {
+        Checker.Null<ArgumentNullException>(onLeft);
+        return onLeft.Invoke(left);
+    }
+}

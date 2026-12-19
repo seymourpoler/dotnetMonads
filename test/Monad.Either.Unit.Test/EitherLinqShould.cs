@@ -88,29 +88,29 @@ public class EitherLinqShould
         result.Match(onRight: email => email == user.Email, onLeft: _ => false).ShouldBeTrue();
     }
 
-    private static async Task<Either<Error, User>> FindUserAsync(User user)
+    private static async Task<IEither<Error, User>> FindUserAsync(User user)
     {
         return Either<Error, User>.Right(user);
     }
 
-    private static async Task<Either<Error, Product>> FindProductAsync(Product product)
+    private static async Task<IEither<Error, Product>> FindProductAsync(Product product)
     {
         return Either<Error, Product>.Right(product);
     }
 
-    private static async Task<Either<Error, Product>> FindProductAsync(Error error, Action onLookup)
+    private static async Task<IEither<Error, Product>> FindProductAsync(Error error, Action onLookup)
     {
         onLookup.Invoke();
         return Either<Error, Product>.Left(error);
     }
 
-    private static async Task<Either<Error, Return>> SavePurchaseAsync(Action onSave)
+    private static async Task<IEither<Error, Return>> SavePurchaseAsync(Action onSave)
     {
         onSave.Invoke();
         return Either<Error, Return>.Right(Return.Default);
     }
 
-    private async Task<Either<Error, Return>> PublishPurchaseCreated(Product product, Purchase purchase)
+    private async Task<IEither<Error, Return>> PublishPurchaseCreated(Product product, Purchase purchase)
     {
         if (product is null)
         {
@@ -161,7 +161,7 @@ public class EitherLinqShould
         public float Price { get; }
         public DateTime CreatedAtUtc { get; }
 
-        public static Either<Error, Purchase> Create(User user, Product product)
+        public static IEither<Error, Purchase> Create(User user, Product product)
         {
             if (product is null)
             {

@@ -195,7 +195,7 @@ public class EitherExtensionsShould
     public async Task Throw_exception_when_async_onLeft_is_null()
     {
         var either = Task.FromResult(Either<string, int>.Right(2));
-        Func<int, Task<Either<string, int>>> onLeft = null;
+        Func<int, Task<IEither<string, int>>> onLeft = null;
         Func<int, int, int> onRight = (left, right) => left + right;
 
         await Should.ThrowAsync<ArgumentNullException>(() => either.SelectMany(onLeft, onRight));
@@ -205,7 +205,7 @@ public class EitherExtensionsShould
     public async Task Throw_exception_when_async_onRight_is_null()
     {
         var either = Task.FromResult(Either<string, int>.Right(2));
-        Func<int, Task<Either<string, int>>> onLeft = value => Task.FromResult(Either<string, int>.Right(value + 1));
+        Func<int, Task<IEither<string, int>>> onLeft = value => Task.FromResult(Either<string, int>.Right(value + 1));
         Func<int, int, int> onRight = null;
 
         await Should.ThrowAsync<ArgumentNullException>(() => either.SelectMany(onLeft, onRight));
@@ -215,7 +215,7 @@ public class EitherExtensionsShould
     public async Task Throw_exception_when_sync_onLeft_is_null()
     {
         var either = Task.FromResult(Either<string, int>.Right(2));
-        Func<int, Either<string, int>> onLeft = null;
+        Func<int, IEither<string, int>> onLeft = null;
         Func<int, int, int> onRight = (left, right) => left + right;
 
         await Should.ThrowAsync<ArgumentNullException>(() => either.SelectMany(onLeft, onRight));
@@ -225,7 +225,7 @@ public class EitherExtensionsShould
     public async Task Throw_exception_when_sync_onRight_is_null()
     {
         var either = Task.FromResult(Either<string, int>.Right(2));
-        Func<int, Either<string, int>> onLeft = value =>
+        Func<int, IEither<string, int>> onLeft = value =>
             Either<string, int>.Right(value + 1);
         Func<int, int, int> onRight = null;
 

@@ -36,7 +36,7 @@ return Either<Left, Right>.Right(new Right())
 
 ## LINQ query syntax
 
-`Either` supports LINQ query syntax through the async extensions in `Monad.Either`. Start the query from a `Task<Either<TLeft, TRight>>`; call `ToAsync()` to lift a synchronous `Either` into a task (on an existing task it simply returns the same task):
+`Either` is represented by `IEither<TLeft, TRight>`, with `Left` and `Right` case implementations. It supports LINQ query syntax through the async extensions in `Monad.Either`. Start the query from a `Task<IEither<TLeft, TRight>>`; call `ToAsync()` to lift a synchronous `IEither` into a task (on an existing task it simply returns the same task):
 
 ```csharp
 var result = await (
@@ -53,7 +53,7 @@ Each `from` step receives the `Right` value from the previous step. If a step re
 
 ### Mixing synchronous and asynchronous steps
 
-Steps can return either `Either<TLeft, TRight>` or `Task<Either<TLeft, TRight>>`:
+Steps can return either `IEither<TLeft, TRight>` or `Task<IEither<TLeft, TRight>>`:
 
 ```csharp
 var result = await (
@@ -65,7 +65,7 @@ var result = await (
 );
 ```
 
-A synchronous query can be used as well by calling `ToAsync()` on the first `Either`:
+A synchronous query can be used as well by calling `ToAsync()` on the first `IEither`:
 
 ```csharp
 var result = await (
