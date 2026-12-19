@@ -34,3 +34,57 @@ return Either<Left, Right>.Right(new Right())
 		);
 ```
 
+## LINQ query syntax
+
+`Either` supports LINQ query syntax through the async extensions in `Monad.Either`. Start the query from a `Task<Either<TLeft, TRight>>`; call `ToAsync()` to lift a synchronous `Either` into a task (on an existing task it simply returns the same task):
+
+```csharp
+var result = await (
+    from foundUser in FindUserAsync(user)
+    from foundProduct in FindProductAsync(product)
+    from purchase in Purchase.Create(foundUser, foundProduct).ToAsync()
+    from saved in SavePurchaseAsync(() => savedPurchases++)
+    from _ in PublishPurchaseCreated(product, purchase)
+    select saved
+);
+```
+
+Each `from` step receives the `Right` value from the previous step. If a step returns `Left`, the remaining steps are skipped and the `Left` value is propagated to the end of the query.
+
+### Mixing synchronous and asynchronous steps
+
+Steps can return either `Either<TLeft, TRight>` or `Task<Either<TLeft, TRight>>`:
+
+```csharp
+var result = await (
+    from foundUser in FindUserAsync(user)
+    from foundProduct in FindProductAsync(product)
+    from purchase in Purchase.Create(foundUser, foundProduct)
+    from saved in SavePurchaseAsync(() => savedPurchases++)
+    select saved
+);
+```
+
+A synchronous query can be used as well by calling `ToAsync()` on the first `Either`:
+
+```csharp
+var result = await (
+    from value in Either<Error, int>.Right(2).ToAsync()
+    from next in Divide(value, 2)
+    select next
+);
+```
+
+### Projecting the Right value
+
+Use `Select` to transform the `Right` value of an async `Either`:
+
+```csharp
+var result = await FindUserAsync(user).Select(foundUser => foundUser.Email);
+
+result.Match(
+    onRight: email => email == user.Email,
+    onLeft: _ => false
+);
+```
+
