@@ -51,8 +51,6 @@ public class NoneShould
     public void Throw_exception_when_matching_with_a_function_which_is_null()
     {
         var mayBe = None<string>.Of();
-        Func<string, string> functionWithValue = null;
-        Func<string> functionWithoutValue = null;
 
         var action = () => { mayBe.Match(value => value, null); };
 

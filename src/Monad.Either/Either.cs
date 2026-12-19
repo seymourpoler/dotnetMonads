@@ -1,52 +1,14 @@
-using System;
-using Monad.Shared;
-
 namespace Monad.Either;
 
 public sealed class Either<TLeft, TRight>
 {
-    private TRight right;
-    private TLeft left;
-
-    private Either(TRight right)
+    public static IEither<TLeft, TRight> Right(TRight right)
     {
-        this.right = right;
+        return new Right<TLeft, TRight>(right);
     }
 
-    private Either(TLeft left)
+    public static IEither<TLeft, TRight> Left(TLeft left)
     {
-        this.left = left;
-    }
-
-    public static Either<TLeft, TRight> Right(TRight right)
-    {
-        return new Either<TLeft, TRight>(right);
-    }
-
-    public static Either<TLeft, TRight> Left(TLeft left)
-    {
-        return new Either<TLeft, TRight>(left);
-    }
-
-    public Either<TLeft, TOtherRight> Bind<TOtherRight>(Func<TRight, Either<TLeft, TOtherRight>> onRight)
-    {
-        Checker.Null<ArgumentNullException>(onRight);
-        if (right is null)
-        {
-            return Either<TLeft, TOtherRight>.Left(left);
-        }
-        return onRight.Invoke(right);
-    }
-
-    public TResult Match<TResult>(Func<TRight, TResult> onRight, Func<TLeft, TResult> onLeft)
-    {
-        if (left is null)
-        {
-            Checker.Null<ArgumentNullException>(onRight);
-            return onRight.Invoke(right);
-        }
-
-        Checker.Null<ArgumentNullException>(onLeft);
-        return onLeft.Invoke(left);
+        return new Left<TLeft, TRight>(left);
     }
 }

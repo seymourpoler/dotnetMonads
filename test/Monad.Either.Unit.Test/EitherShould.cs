@@ -9,18 +9,18 @@ public class EitherShould
     [Fact]
     public void Create_a_right_either()
     {
-        var result = Either<Left, Right>.Right(new Right());
+        var either = Either<Left, Right>.Right(new Right());
 
-        result.ShouldBeOfType<Either<Left, Right>>();
+        either.ShouldBeOfType<Right<Left, Right>>();
     }
 
     [Fact]
     public void Throw_exception_when_binding_a_right_either_with_a_function_is_null()
     {
-        var rightEither = Either<Left, Right>.Right(new Right());
-        Func<Right, Either<Left, OtherRight>> onRight = null;
+        var either = Either<Left, Right>.Right(new Right());
+        Func<Right, IEither<Left, AnotherRight>> function = null;
 
-        var action = () => { rightEither.Bind(onRight); };
+        var action = () => { either.Bind(function); };
 
         action.ShouldThrow<ArgumentNullException>();
     }
@@ -28,28 +28,46 @@ public class EitherShould
     [Fact]
     public void Return_other_right_either_when_binding_with_a_function()
     {
-        var rightEither = Either<Left, Right>.Right(new Right());
+        var either = Either<Left, Right>.Right(new Right());
         var wasExecuted = false;
-        Func<Right, Either<Left, OtherRight>> onRight = _ =>
+        Func<Right, IEither<Left, AnotherRight>> function = _ =>
         {
             wasExecuted = true;
-            return Either<Left, OtherRight>.Right(new OtherRight());
+            return Either<Left, AnotherRight>.Right(new AnotherRight());
         };
 
-        var result = rightEither.Bind(onRight);
+        var result = either.Bind(function);
 
-        result.ShouldBeOfType<Either<Left, OtherRight>>();
+        result.ShouldBeOfType<Right<Left, AnotherRight>>();
+        wasExecuted.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void Invoke_function_when_binding_a_right_either_with_null_value()
+    {
+        var either = Either<Left, Right>.Right(null);
+        var wasExecuted = false;
+        Func<Right, IEither<Left, AnotherRight>> function = value =>
+        {
+            value.ShouldBeNull();
+            wasExecuted = true;
+            return Either<Left, AnotherRight>.Right(new AnotherRight());
+        };
+
+        var result = either.Bind(function);
+
+        result.ShouldBeOfType<Right<Left, AnotherRight>>();
         wasExecuted.ShouldBeTrue();
     }
 
     [Fact]
     public void Throw_exception_when_matching_a_right_either_with_a_function_is_null()
     {
-        var rightEither = Either<Left, Right>.Right(new Right());
+        var either = Either<Left, Right>.Right(new Right());
         Func<Right, Thing> onRight = null;
         Func<Left, Thing> onLeft = _ => new Thing();
 
-        var action = () => { rightEither.Match(onRight, onLeft); };
+        var action = () => { either.Match(onRight, onLeft); };
 
         action.ShouldThrow<ArgumentNullException>();
     }
@@ -57,15 +75,33 @@ public class EitherShould
     [Fact]
     public void Match_a_right_either_with_a_function()
     {
-        var rightEither = Either<Left, Right>.Right(new Right());
+        var either = Either<Left, Right>.Right(new Right());
         var wasExecuted = false;
-        Func<Right, Thing> onRight = _ =>
+        Func<Right, Thing> function = _ =>
         {
             wasExecuted = true;
             return new Thing();
         };
 
-        var result = rightEither.Match(onRight, null);
+        var result = either.Match(function, null);
+
+        result.ShouldBeOfType<Thing>();
+        wasExecuted.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void Match_a_right_either_with_null_value()
+    {
+        var either = Either<Left, Right>.Right(null);
+        var wasExecuted = false;
+        Func<Right, Thing> function = value =>
+        {
+            value.ShouldBeNull();
+            wasExecuted = true;
+            return new Thing();
+        };
+
+        var result = either.Match(function, null);
 
         result.ShouldBeOfType<Thing>();
         wasExecuted.ShouldBeTrue();
@@ -74,18 +110,18 @@ public class EitherShould
     [Fact]
     public void Create_an_left_either()
     {
-        var result = Either<Left, Right>.Left(new Left());
+        var either = Either<Left, Right>.Left(new Left());
 
-        result.ShouldBeOfType<Either<Left, Right>>();
+        either.ShouldBeOfType<Left<Left, Right>>();
     }
 
     [Fact]
     public void Throw_exception_when_binding_an_left_either_with_a_function_is_null()
     {
-        var leftEither = Either<Left, Right>.Left(new Left());
-        Func<Right, Either<Left, OtherRight>> onLeft = null;
+        var either = Either<Left, Right>.Left(new Left());
+        Func<Right, IEither<Left, AnotherRight>> function = null;
 
-        var action = () => { leftEither.Bind(onLeft); };
+        var action = () => { either.Bind(function); };
 
         action.ShouldThrow<ArgumentNullException>();
     }
@@ -93,28 +129,45 @@ public class EitherShould
     [Fact]
     public void Return_left_either_when_binding_with_a_function()
     {
-        var leftEither = Either<Left, Right>.Left(new Left());
+        var either = Either<Left, Right>.Left(new Left());
         var wasExecuted = false;
-        Func<Right, Either<Left, OtherRight>> onLeft = _ =>
+        Func<Right, IEither<Left, AnotherRight>> function = _ =>
         {
             wasExecuted = true;
-            return Either<Left, OtherRight>.Right(new OtherRight());
+            return Either<Left, AnotherRight>.Right(new AnotherRight());
         };
 
-        var result = leftEither.Bind(onLeft);
+        var result = either.Bind(function);
 
-        result.ShouldBeOfType<Either<Left, OtherRight>>();
+        result.ShouldBeOfType<Left<Left, AnotherRight>>();
+        wasExecuted.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void Return_left_either_when_binding_with_null_value_without_invoking_function()
+    {
+        var either = Either<Left, Right>.Left(null);
+        var wasExecuted = false;
+        Func<Right, IEither<Left, AnotherRight>> function = _ =>
+        {
+            wasExecuted = true;
+            return Either<Left, AnotherRight>.Right(new AnotherRight());
+        };
+
+        var result = either.Bind(function);
+
+        result.ShouldBeOfType<Left<Left, AnotherRight>>();
         wasExecuted.ShouldBeFalse();
     }
 
     [Fact]
     public void Throw_exception_when_matching_an_error_either_with_a_function_is_null()
     {
-        var leftEither = Either<Left, Right>.Left(new Left());
+        var either = Either<Left, Right>.Left(new Left());
         Func<Right, Thing> onRight = null;
         Func<Left, Thing> onLeft = null;
 
-        var action = () => { leftEither.Match(onRight, onLeft); };
+        var action = () => { either.Match(onRight, onLeft); };
 
         action.ShouldThrow<ArgumentNullException>();
     }
@@ -122,7 +175,7 @@ public class EitherShould
     [Fact]
     public void Match_a_left_either_with_a_function()
     {
-        var leftEither = Either<Left, Right>.Left(new Left());
+        var either = Either<Left, Right>.Left(new Left());
         var wasExecuted = false;
         Func<Right, Thing> onRight = null;
         Func<Left, Thing> onLeft = _ =>
@@ -131,13 +184,31 @@ public class EitherShould
             return new Thing();
         };
 
-        var result = leftEither.Match(onRight, onLeft);
+        var result = either.Match(onRight, onLeft);
 
         result.ShouldBeOfType<Thing>();
         wasExecuted.ShouldBeTrue();
     }
 
-    internal class OtherRight { }
+    [Fact]
+    public void Match_a_left_either_with_null_value()
+    {
+        var either = Either<Left, Right>.Left(null);
+        var wasExecuted = false;
+        Func<Left, Thing> onLeft = value =>
+        {
+            value.ShouldBeNull();
+            wasExecuted = true;
+            return new Thing();
+        };
+
+        var result = either.Match(null, onLeft);
+
+        result.ShouldBeOfType<Thing>();
+        wasExecuted.ShouldBeTrue();
+    }
+
+    internal class AnotherRight { }
     internal class Right { }
     internal class Left { }
     internal class Thing { }
