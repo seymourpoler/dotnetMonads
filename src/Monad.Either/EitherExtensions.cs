@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using Monad.Shared;
 
 namespace Monad.Either;
 
@@ -19,6 +20,8 @@ public static class EitherExtensions
         this Task<Either<TLeft, TRight>> either,
         Func<TRight, TResult> selector)
     {
+        Checker.Null<ArgumentNullException>(selector);
+
         return (await either).Match(
             onRight: right => Either<TLeft, TResult>.Right(selector.Invoke(right)),
             onLeft: left => Either<TLeft, TResult>.Left(left)
@@ -30,6 +33,9 @@ public static class EitherExtensions
         Func<TRight, Task<Either<TLeft, TMiddle>>> onLeft,
         Func<TRight, TMiddle, TResult> onRight)
     {
+        Checker.Null<ArgumentNullException>(onLeft);
+        Checker.Null<ArgumentNullException>(onRight);
+
         return await (await either).Match(
             onRight: async right =>
             {
@@ -48,6 +54,9 @@ public static class EitherExtensions
         Func<TRight, Either<TLeft, TMiddle>> onLeft,
         Func<TRight, TMiddle, TResult> onRight)
     {
+        Checker.Null<ArgumentNullException>(onLeft);
+        Checker.Null<ArgumentNullException>(onRight);
+
         return (await either).Match(
             onRight: right =>
             {
