@@ -1,6 +1,6 @@
 using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
+using NSubstitute;
 using Shouldly;
 using Xunit;
 
@@ -10,13 +10,13 @@ public class EitherLinqShould
 {
     private readonly User user;
     private readonly Product product;
-    private readonly EventBus bus;
+    private readonly Bus bus;
 
     public EitherLinqShould()
     {
         user = new User { Email = "user@example.com", Price = 10 };
         product = new Product { Id = Guid.NewGuid(), Name = "Product", Price = 25 };
-        bus = new EventBus();
+        bus = NSubstitute.Substitute.For<Bus>();
     }
 
     [Fact]
@@ -35,10 +35,10 @@ public class EitherLinqShould
 
         result.Match(onRight: _ => true, onLeft: _ => false).ShouldBeTrue();
         savedPurchases.ShouldBe(1);
-        bus.Published.Count.ShouldBe(1);
-        bus.Published[0].Email.ShouldBe(user.Email);
-        bus.Published[0].Name.ShouldBe(product.Name);
-        bus.Published[0].Price.ShouldBe(product.Price);
+        await bus.Received(1).PublishAsync(Arg.Is<PurchaseCreated>(x =>
+            x.Email == user.Email &&
+            x.Name == product.Name &&
+            x.Price == product.Price));
     }
 
     [Fact]
@@ -60,7 +60,7 @@ public class EitherLinqShould
         result.Match(onRight: _ => false, onLeft: left => left == error).ShouldBeTrue();
         numberOfProducts.ShouldBe(1);
         numberOfsavedPurchases.ShouldBe(0);
-        bus.Published.Count.ShouldBe(0);
+        await bus.DidNotReceive().PublishAsync(Arg.Any<PurchaseCreated>());
     }
 
     [Fact]
@@ -98,9 +98,9 @@ public class EitherLinqShould
         return Either<Error, Product>.Right(product);
     }
 
-    private static async Task<IEither<Error, Product>> FindProductAsync(Error error, Action onLookup)
+    private static async Task<IEither<Error, Product>> FindProductAsync(Error error, Action onFind)
     {
-        onLookup.Invoke();
+        onFind.Invoke();
         return Either<Error, Product>.Left(error);
     }
 
@@ -117,14 +117,13 @@ public class EitherLinqShould
             return Either<Error, Return>.Left(new Error { Message = "missing product" });
         }
 
-        bus.Published.Add(new PurchaseCreated
+        await bus.PublishAsync(new PurchaseCreated
         {
             Email = purchase.Email,
             Name = product.Name,
             Price = purchase.Price,
             CreatedAtUtc = purchase.CreatedAtUtc
         });
-
         return Either<Error, Return>.Right(Return.Default);
     }
 
@@ -178,11 +177,6 @@ public class EitherLinqShould
         public string Name { get; set; }
         public float Price { get; set; }
         public DateTime CreatedAtUtc { get; set; }
-    }
-
-    private class EventBus
-    {
-        public List<PurchaseCreated> Published { get; } = new();
     }
 
     public interface Bus
