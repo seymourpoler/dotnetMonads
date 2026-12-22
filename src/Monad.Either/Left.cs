@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using Monad.Shared;
 
 namespace Monad.Either;
@@ -15,5 +16,28 @@ public sealed class Left<TLeft, TRight>(TLeft left) : IEither<TLeft, TRight>
     {
         Checker.Null<ArgumentNullException>(onLeft);
         return onLeft.Invoke(left);
+    }
+
+    public void IfLeft(Action action)
+    {
+        Checker.Null<ArgumentNullException>(action);
+        action.Invoke();
+    }
+
+    public void IfRight(Action action)
+    {
+        Checker.Null<ArgumentNullException>(action);
+    }
+
+    public async Task IfLeftAsync(Func<Task> action)
+    {
+        Checker.Null<ArgumentNullException>(action);
+        await action.Invoke();
+    }
+
+    public async Task IfRightAsync(Func<Task> action)
+    {
+        Checker.Null<ArgumentNullException>(action);
+        await Task.CompletedTask;
     }
 }
