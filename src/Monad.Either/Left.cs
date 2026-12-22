@@ -16,4 +16,15 @@ public sealed class Left<TLeft, TRight>(TLeft left) : IEither<TLeft, TRight>
         Checker.Null<ArgumentNullException>(onLeft);
         return onLeft.Invoke(left);
     }
+
+    public void IfLeft(Action action)
+    {
+        Checker.Null<ArgumentNullException>(action);
+        action.Invoke();
+    }
+
+    public void IfRight(Action action)
+    {
+        Checker.Null<ArgumentNullException>(action);
+    }
 }

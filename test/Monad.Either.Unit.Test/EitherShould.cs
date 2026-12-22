@@ -208,6 +208,94 @@ public class EitherShould
         wasExecuted.ShouldBeTrue();
     }
 
+    [Fact]
+    public void Invoke_action_when_calling_IfLeft_on_a_left_either()
+    {
+        var either = Either<Left, Right>.Left(new Left());
+        var wasExecuted = false;
+
+        either.IfLeft(() => { wasExecuted = true; });
+
+        wasExecuted.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void Not_invoke_action_when_calling_IfRight_on_a_left_either()
+    {
+        var either = Either<Left, Right>.Left(new Left());
+        var wasExecuted = false;
+
+        either.IfRight(() => { wasExecuted = true; });
+
+        wasExecuted.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void Throw_exception_when_calling_IfLeft_on_a_left_either_with_a_null_action()
+    {
+        var either = Either<Left, Right>.Left(new Left());
+        Action action = null;
+
+        var exception = Should.Throw<ArgumentNullException>(() => either.IfLeft(action));
+
+        exception.ShouldNotBeNull();
+    }
+
+    [Fact]
+    public void Throw_exception_when_calling_IfRight_on_a_left_either_with_a_null_action()
+    {
+        var either = Either<Left, Right>.Left(new Left());
+        Action action = null;
+
+        var exception = Should.Throw<ArgumentNullException>(() => either.IfRight(action));
+
+        exception.ShouldNotBeNull();
+    }
+
+    [Fact]
+    public void Invoke_action_when_calling_IfRight_on_a_right_either()
+    {
+        var either = Either<Left, Right>.Right(new Right());
+        var wasExecuted = false;
+
+        either.IfRight(() => { wasExecuted = true; });
+
+        wasExecuted.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void Not_invoke_action_when_calling_IfLeft_on_a_right_either()
+    {
+        var either = Either<Left, Right>.Right(new Right());
+        var wasExecuted = false;
+
+        either.IfLeft(() => { wasExecuted = true; });
+
+        wasExecuted.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void Throw_exception_when_calling_IfLeft_on_a_right_either_with_a_null_action()
+    {
+        var either = Either<Left, Right>.Right(new Right());
+        Action action = null;
+
+        var exception = Should.Throw<ArgumentNullException>(() => either.IfLeft(action));
+
+        exception.ShouldNotBeNull();
+    }
+
+    [Fact]
+    public void Throw_exception_when_calling_IfRight_on_a_right_either_with_a_null_action()
+    {
+        var either = Either<Left, Right>.Right(new Right());
+        Action action = null;
+
+        var exception = Should.Throw<ArgumentNullException>(() => either.IfRight(action));
+
+        exception.ShouldNotBeNull();
+    }
+
     internal class AnotherRight { }
     internal class Right { }
     internal class Left { }
