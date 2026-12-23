@@ -28,4 +28,10 @@ public sealed record None<T> : IMaybe<T>
         Checker.Null<ArgumentNullException>(onWithoutValue);
         return onWithoutValue.Invoke();
     }
+
+    public async Task<TResult> MatchAsync<TResult>(Func<T, Task<TResult>> onWithValue, Func<Task<TResult>> onWithoutValue)
+    {
+        Checker.Null<ArgumentNullException>(onWithoutValue);
+        return await onWithoutValue.Invoke();
+    }
 }

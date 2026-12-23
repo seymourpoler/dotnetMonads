@@ -24,6 +24,12 @@ public sealed class Left<TLeft, TRight>(TLeft left) : IEither<TLeft, TRight>
         return onLeft.Invoke(left);
     }
 
+    public async Task<TResult> MatchAsync<TResult>(Func<TRight, Task<TResult>> onRight, Func<TLeft, Task<TResult>> onLeft)
+    {
+        Checker.Null<ArgumentNullException>(onLeft);
+        return await onLeft.Invoke(left);
+    }
+
     public void IfLeft(Action action)
     {
         Checker.Null<ArgumentNullException>(action);

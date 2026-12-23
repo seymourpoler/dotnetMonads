@@ -76,6 +76,29 @@ public class NoneShould
     }
 
     [Fact]
+    public async Task Throw_exception_when_matching_async_with_a_function_which_is_null()
+    {
+        var mayBe = None<string>.Of();
+
+        await Should.ThrowAsync<ArgumentNullException>(async () => await mayBe.MatchAsync(value => Task.FromResult(value), null));
+    }
+
+    [Fact]
+    public async Task Matching_async_with_a_function_which_is_not_null()
+    {
+        var mayBe = None<string>.Of();
+        Func<Task<bool>> function = async () =>
+        {
+            await Task.Yield();
+            return true;
+        };
+
+        var result = await mayBe.MatchAsync(null, function);
+
+        result.ShouldBeTrue();
+    }
+
+    [Fact]
     public void Throw_exception_when_matching_with_a_function_which_is_null()
     {
         var mayBe = None<string>.Of();
