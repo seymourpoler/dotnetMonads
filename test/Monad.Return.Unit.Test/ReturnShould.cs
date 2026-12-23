@@ -24,6 +24,22 @@ public class ReturnShould
     }
 
     [Fact]
+    public void Throw_exception_when_creating_a_success_return_with_null_value()
+    {
+        var action = () => Return<Error, Success>.Success(null);
+
+        action.ShouldThrow<ArgumentNullException>();
+    }
+
+    [Fact]
+    public void Throw_exception_when_creating_an_error_return_with_null_value()
+    {
+        var action = () => Return<Error, Success>.Error(null);
+
+        action.ShouldThrow<ArgumentNullException>();
+    }
+
+    [Fact]
     public void Throw_exception_when_binding_a_success_return_with_a_null_function()
     {
         var result = Return<Error, Success>.Success(new Success());
@@ -54,7 +70,7 @@ public class ReturnShould
     [Fact]
     public void Invoke_function_when_binding_a_success_return_with_null_value()
     {
-        var result = Return<Error, Success>.Success(null);
+        var result = new Success<Error, Success>(null);
         var wasExecuted = false;
         Func<Success, IReturn<Error, AnotherSuccess>> function = value =>
         {
@@ -99,7 +115,7 @@ public class ReturnShould
     [Fact]
     public async Task Invoke_function_when_binding_async_a_success_return_with_null_value()
     {
-        var result = Return<Error, Success>.Success(null);
+        var result = new Success<Error, Success>(null);
         var wasExecuted = false;
         Func<Success, Task<IReturn<Error, AnotherSuccess>>> function = async value =>
         {
@@ -146,7 +162,7 @@ public class ReturnShould
     [Fact]
     public void Return_error_return_when_binding_with_null_value_without_invoking_function()
     {
-        var result = Return<Error, Success>.Error(null);
+        var result = new Error<Error, Success>(null);
         var wasExecuted = false;
         Func<Success, IReturn<Error, AnotherSuccess>> function = _ =>
         {
@@ -190,7 +206,7 @@ public class ReturnShould
     [Fact]
     public async Task Return_error_return_when_binding_async_with_null_value_without_invoking_function()
     {
-        var result = Return<Error, Success>.Error(null);
+        var result = new Error<Error, Success>(null);
         var wasExecuted = false;
         Func<Success, Task<IReturn<Error, AnotherSuccess>>> function = async _ =>
         {
@@ -237,7 +253,7 @@ public class ReturnShould
     [Fact]
     public void Match_a_success_return_with_null_value()
     {
-        var result = Return<Error, Success>.Success(null);
+        var result = new Success<Error, Success>(null);
         var wasExecuted = false;
         Func<Success, Thing> onSuccess = value =>
         {
@@ -312,7 +328,7 @@ public class ReturnShould
     [Fact]
     public void Match_an_error_return_with_null_value()
     {
-        var result = Return<Error, Success>.Error(null);
+        var result = new Error<Error, Success>(null);
         var wasExecuted = false;
         Func<Error, Thing> onError = value =>
         {
