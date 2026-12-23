@@ -200,6 +200,53 @@ public class EitherShould
     }
 
     [Fact]
+    public async Task Throw_exception_when_matching_async_a_right_either_with_a_function_is_null()
+    {
+        var either = Either<Left, Right>.Right(new Right());
+        Func<Right, Task<Thing>> onRight = null;
+        Func<Left, Task<Thing>> onLeft = _ => Task.FromResult(new Thing());
+
+        await Should.ThrowAsync<ArgumentNullException>(async () => await either.MatchAsync(onRight, onLeft));
+    }
+
+    [Fact]
+    public async Task Match_async_a_right_either_with_a_function()
+    {
+        var either = Either<Left, Right>.Right(new Right());
+        var wasExecuted = false;
+        Func<Right, Task<Thing>> onRight = async _ =>
+        {
+            await Task.Yield();
+            wasExecuted = true;
+            return new Thing();
+        };
+
+        var result = await either.MatchAsync(onRight, null);
+
+        result.ShouldBeOfType<Thing>();
+        wasExecuted.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Match_async_a_right_either_with_null_value()
+    {
+        var either = Either<Left, Right>.Right(null);
+        var wasExecuted = false;
+        Func<Right, Task<Thing>> onRight = async value =>
+        {
+            await Task.Yield();
+            value.ShouldBeNull();
+            wasExecuted = true;
+            return new Thing();
+        };
+
+        var result = await either.MatchAsync(onRight, null);
+
+        result.ShouldBeOfType<Thing>();
+        wasExecuted.ShouldBeTrue();
+    }
+
+    [Fact]
     public void Create_an_left_either()
     {
         var either = Either<Left, Right>.Left(new Left());
@@ -295,6 +342,53 @@ public class EitherShould
         };
 
         var result = either.Match(null, onLeft);
+
+        result.ShouldBeOfType<Thing>();
+        wasExecuted.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Throw_exception_when_matching_async_an_left_either_with_a_function_is_null()
+    {
+        var either = Either<Left, Right>.Left(new Left());
+        Func<Right, Task<Thing>> onRight = null;
+        Func<Left, Task<Thing>> onLeft = null;
+
+        await Should.ThrowAsync<ArgumentNullException>(() => either.MatchAsync(onRight, onLeft));
+    }
+
+    [Fact]
+    public async Task Match_async_an_left_either_with_a_function()
+    {
+        var either = Either<Left, Right>.Left(new Left());
+        var wasExecuted = false;
+        Func<Left, Task<Thing>> onLeft = async _ =>
+        {
+            await Task.Yield();
+            wasExecuted = true;
+            return new Thing();
+        };
+
+        var result = await either.MatchAsync(null, onLeft);
+
+        result.ShouldBeOfType<Thing>();
+        wasExecuted.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Match_async_an_left_either_with_null_value()
+    {
+        var either = Either<Left, Right>.Left(null);
+        var wasExecuted = false;
+        Func<Left, Task<Thing>> onLeft = async value =>
+        {
+            await Task.Yield();
+            value.ShouldBeNull();
+            wasExecuted = true;
+            return new Thing();
+        };
+
+        var result = await either.MatchAsync(null, onLeft);
 
         result.ShouldBeOfType<Thing>();
         wasExecuted.ShouldBeTrue();

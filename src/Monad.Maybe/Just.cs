@@ -35,4 +35,10 @@ public sealed record Just<T> : IMaybe<T>
         Checker.Null<ArgumentNullException>(onWithValue);
         return onWithValue.Invoke(value);
     }
+
+    public async Task<TResult> MatchAsync<TResult>(Func<T, Task<TResult>> onWithValue, Func<Task<TResult>> onWithoutValue)
+    {
+        Checker.Null<ArgumentNullException>(onWithValue);
+        return await onWithValue.Invoke(value);
+    }
 }

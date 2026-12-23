@@ -53,6 +53,30 @@ public class JustShould
     }
 
     [Fact]
+    public async Task Throw_exception_when_matching_async_with_null_function()
+    {
+        var mayBe = Just<string>.Of("some value");
+        Func<string, Task<bool>> function = null;
+
+        await Should.ThrowAsync<ArgumentNullException>(async () => await mayBe.MatchAsync(function, null));
+    }
+
+    [Fact]
+    public async Task Return_value_in_async_Matching()
+    {
+        var mayBe = Just<string>.Of("some value");
+        Func<string, Task<bool>> function = async value =>
+        {
+            await Task.Yield();
+            return value.Contains("some");
+        };
+
+        var result = await mayBe.MatchAsync(function, null);
+
+        result.ShouldBeTrue();
+    }
+
+    [Fact]
     public void Throw_exception_when_matching_with_null_function()
     {
         var mayBe = Just<string>.Of("some value");
