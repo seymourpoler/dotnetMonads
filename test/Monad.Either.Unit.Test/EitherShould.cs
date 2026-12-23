@@ -113,7 +113,7 @@ public class EitherShould
         var either = Either<Left, Right>.Left(new Left());
         Func<Right, Task<IEither<Left, AnotherRight>>> function = null;
 
-        await Should.ThrowAsync<ArgumentNullException>(() => either.BindAsync(function));
+        await Should.ThrowAsync<ArgumentNullException>(async () => await either.BindAsync(function));
     }
 
     [Fact]
