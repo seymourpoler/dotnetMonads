@@ -62,6 +62,97 @@ public class EitherShould
     }
 
     [Fact]
+    public async Task Throw_exception_when_binding_async_a_right_either_with_a_function_is_null()
+    {
+        var either = Either<Left, Right>.Right(new Right());
+        Func<Right, Task<IEither<Left, AnotherRight>>> function = null;
+
+        await Should.ThrowAsync<ArgumentNullException>(() => either.BindAsync(function));
+    }
+
+    [Fact]
+    public async Task Return_other_right_either_when_binding_async_with_a_function()
+    {
+        var either = Either<Left, Right>.Right(new Right());
+        var wasExecuted = false;
+        Func<Right, Task<IEither<Left, AnotherRight>>> function = async _ =>
+        {
+            await Task.Yield();
+            wasExecuted = true;
+            return Either<Left, AnotherRight>.Right(new AnotherRight());
+        };
+
+        var result = await either.BindAsync(function);
+
+        result.ShouldBeOfType<Right<Left, AnotherRight>>();
+        wasExecuted.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Invoke_function_when_binding_async_a_right_either_with_null_value()
+    {
+        var either = Either<Left, Right>.Right(null);
+        var wasExecuted = false;
+        Func<Right, Task<IEither<Left, AnotherRight>>> function = async value =>
+        {
+            await Task.Yield();
+            value.ShouldBeNull();
+            wasExecuted = true;
+            return Either<Left, AnotherRight>.Right(new AnotherRight());
+        };
+
+        var result = await either.BindAsync(function);
+
+        result.ShouldBeOfType<Right<Left, AnotherRight>>();
+        wasExecuted.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Throw_exception_when_binding_async_an_left_either_with_a_function_is_null()
+    {
+        var either = Either<Left, Right>.Left(new Left());
+        Func<Right, Task<IEither<Left, AnotherRight>>> function = null;
+
+        await Should.ThrowAsync<ArgumentNullException>(async () => await either.BindAsync(function));
+    }
+
+    [Fact]
+    public async Task Return_left_either_when_binding_async_with_a_function()
+    {
+        var either = Either<Left, Right>.Left(new Left());
+        var wasExecuted = false;
+        Func<Right, Task<IEither<Left, AnotherRight>>> function = async _ =>
+        {
+            await Task.Yield();
+            wasExecuted = true;
+            return Either<Left, AnotherRight>.Right(new AnotherRight());
+        };
+
+        var result = await either.BindAsync(function);
+
+        result.ShouldBeOfType<Left<Left, AnotherRight>>();
+        wasExecuted.ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task Return_left_either_when_binding_async_with_null_value_without_invoking_function()
+    {
+        var either = Either<Left, Right>.Left(null);
+        var wasExecuted = false;
+        Func<Right, Task<IEither<Left, AnotherRight>>> function = async _ =>
+        {
+            await Task.Yield();
+            wasExecuted = true;
+            return Either<Left, AnotherRight>.Right(new AnotherRight());
+        };
+
+        var result = await either.BindAsync(function);
+
+        result.ShouldBeOfType<Left<Left, AnotherRight>>();
+        wasExecuted.ShouldBeFalse();
+    }
+
+    [Fact]
     public void Throw_exception_when_matching_a_right_either_with_a_function_is_null()
     {
         var either = Either<Left, Right>.Right(new Right());
