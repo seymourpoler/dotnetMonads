@@ -16,6 +16,22 @@ public class EitherShould
     }
 
     [Fact]
+    public void Throw_exception_when_creating_a_right_either_with_null_value()
+    {
+        var action = () => Either<Left, Right>.Right(null);
+
+        action.ShouldThrow<ArgumentNullException>();
+    }
+
+    [Fact]
+    public void Throw_exception_when_creating_a_left_either_with_null_value()
+    {
+        var action = () => Either<Left, Right>.Left(null);
+
+        action.ShouldThrow<ArgumentNullException>();
+    }
+
+    [Fact]
     public void Throw_exception_when_binding_a_right_either_with_a_function_is_null()
     {
         var either = Either<Left, Right>.Right(new Right());
@@ -46,7 +62,7 @@ public class EitherShould
     [Fact]
     public void Invoke_function_when_binding_a_right_either_with_null_value()
     {
-        var either = Either<Left, Right>.Right(null);
+        var either = new Right<Left, Right>(null);
         var wasExecuted = false;
         Func<Right, IEither<Left, AnotherRight>> function = value =>
         {
@@ -91,7 +107,7 @@ public class EitherShould
     [Fact]
     public async Task Invoke_function_when_binding_async_a_right_either_with_null_value()
     {
-        var either = Either<Left, Right>.Right(null);
+        var either = new Right<Left, Right>(null);
         var wasExecuted = false;
         Func<Right, Task<IEither<Left, AnotherRight>>> function = async value =>
         {
@@ -137,7 +153,7 @@ public class EitherShould
     [Fact]
     public async Task Return_left_either_when_binding_async_with_null_value_without_invoking_function()
     {
-        var either = Either<Left, Right>.Left(null);
+        var either = new Left<Left, Right>(null);
         var wasExecuted = false;
         Func<Right, Task<IEither<Left, AnotherRight>>> function = async _ =>
         {
@@ -184,7 +200,7 @@ public class EitherShould
     [Fact]
     public void Match_a_right_either_with_null_value()
     {
-        var either = Either<Left, Right>.Right(null);
+        var either = new Right<Left, Right>(null);
         var wasExecuted = false;
         Func<Right, Thing> function = value =>
         {
@@ -230,7 +246,7 @@ public class EitherShould
     [Fact]
     public async Task Match_async_a_right_either_with_null_value()
     {
-        var either = Either<Left, Right>.Right(null);
+        var either = new Right<Left, Right>(null);
         var wasExecuted = false;
         Func<Right, Task<Thing>> onRight = async value =>
         {
@@ -285,7 +301,7 @@ public class EitherShould
     [Fact]
     public void Return_left_either_when_binding_with_null_value_without_invoking_function()
     {
-        var either = Either<Left, Right>.Left(null);
+        var either = new Left<Left, Right>(null);
         var wasExecuted = false;
         Func<Right, IEither<Left, AnotherRight>> function = _ =>
         {
@@ -332,7 +348,7 @@ public class EitherShould
     [Fact]
     public void Match_a_left_either_with_null_value()
     {
-        var either = Either<Left, Right>.Left(null);
+        var either = new Left<Left, Right>(null);
         var wasExecuted = false;
         Func<Left, Thing> onLeft = value =>
         {
@@ -378,7 +394,7 @@ public class EitherShould
     [Fact]
     public async Task Match_async_an_left_either_with_null_value()
     {
-        var either = Either<Left, Right>.Left(null);
+        var either = new Left<Left, Right>(null);
         var wasExecuted = false;
         Func<Left, Task<Thing>> onLeft = async value =>
         {

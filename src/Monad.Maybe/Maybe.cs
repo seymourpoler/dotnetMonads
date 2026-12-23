@@ -1,6 +1,6 @@
 namespace Monad.Maybe;
 
-public static class Maybe<T>
+public class Maybe<T>
 {
     public static IMaybe<T> None => None<T>.Of();
 
