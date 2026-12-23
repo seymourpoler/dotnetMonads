@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using Monad.Shared;
 
 namespace Monad.Maybe;
@@ -20,14 +21,18 @@ public sealed record Just<T> : IMaybe<T>
     public IMaybe<TResult> Bind<TResult>(Func<T, IMaybe<TResult>> function)
     {
         Checker.Null<ArgumentNullException>(function);
-
         return function.Invoke(value);
+    }
+
+    public async Task<IMaybe<TResult>> BindAsync<TResult>(Func<T, Task<IMaybe<TResult>>> function)
+    {
+        Checker.Null<ArgumentNullException>(function);
+        return await function.Invoke(value);
     }
 
     public TResult Match<TResult>(Func<T, TResult> onWithValue, Func<TResult> onWithoutValue)
     {
         Checker.Null<ArgumentNullException>(onWithValue);
-
         return onWithValue.Invoke(value);
     }
 }

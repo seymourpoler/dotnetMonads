@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using Shouldly;
 using Xunit;
 
@@ -45,6 +46,33 @@ public class NoneShould
         var result = mayBe.Bind(x => None<User>.Of());
 
         result.ShouldBeOfType<None<User>>();
+    }
+
+    [Fact]
+    public async Task Throw_exception_when_binding_async_with_a_function_which_is_null()
+    {
+        var mayBe = None<string>.Of();
+        Func<string, Task<IMaybe<bool>>> function = null;
+
+        await Should.ThrowAsync<ArgumentNullException>(() => mayBe.BindAsync(function));
+    }
+
+    [Fact]
+    public async Task Bind_async_without_value_returns_none_without_invoking_function()
+    {
+        var mayBe = None<string>.Of();
+        var wasExecuted = false;
+        Func<string, Task<IMaybe<User>>> function = async _ =>
+        {
+            await Task.Yield();
+            wasExecuted = true;
+            return Maybe<User>.Of(new User());
+        };
+
+        var result = await mayBe.BindAsync(function);
+
+        result.ShouldBeOfType<None<User>>();
+        wasExecuted.ShouldBeFalse();
     }
 
     [Fact]

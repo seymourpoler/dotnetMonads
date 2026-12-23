@@ -12,6 +12,12 @@ public sealed class Right<TLeft, TRight>(TRight right) : IEither<TLeft, TRight>
         return function.Invoke(right);
     }
 
+    public async Task<IEither<TLeft, TOtherRight>> BindAsync<TOtherRight>(Func<TRight, Task<IEither<TLeft, TOtherRight>>> function)
+    {
+        Checker.Null<ArgumentNullException>(function);
+        return await function.Invoke(right);
+    }
+
     public TResult Match<TResult>(Func<TRight, TResult> onRight, Func<TLeft, TResult> onLeft)
     {
         Checker.Null<ArgumentNullException>(onRight);
