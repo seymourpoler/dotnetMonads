@@ -4,7 +4,7 @@ using NSubstitute;
 using Shouldly;
 using Xunit;
 
-namespace Monad.Either.Unit.Test;
+namespace Monad.Either.Test;
 
 public class EitherLinqShould
 {

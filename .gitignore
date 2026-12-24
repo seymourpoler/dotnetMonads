@@ -159,5 +159,5 @@ $RECYCLE.BIN/
 .git
 src/Monad.Maybe/bin
 src/Monad.Maybe/obj
-test/Monad.Maybe.Unit.Test/bin
-test/Monad.Maybe.Unit.Test/obj
+test/Monad.Maybe.Test/bin
+test/Monad.Maybe.Test/obj
