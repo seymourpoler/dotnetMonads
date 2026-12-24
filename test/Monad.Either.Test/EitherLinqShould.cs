@@ -104,17 +104,17 @@ public class EitherLinqShould
         return Either<Error, Product>.Left(error);
     }
 
-    private static async Task<IEither<Error, Return>> SavePurchaseAsync(Action onSave)
+    private static async Task<IEither<Error, Unit>> SavePurchaseAsync(Action onSave)
     {
         onSave.Invoke();
-        return Either<Error, Return>.Right(Return.Default);
+        return Either<Error, Unit>.Right(Unit.Default);
     }
 
-    private async Task<IEither<Error, Return>> PublishPurchaseCreated(Product product, Purchase purchase)
+    private async Task<IEither<Error, Unit>> PublishPurchaseCreated(Product product, Purchase purchase)
     {
         if (product is null)
         {
-            return Either<Error, Return>.Left(new Error { Message = "missing product" });
+            return Either<Error, Unit>.Left(new Error { Message = "missing product" });
         }
 
         await bus.PublishAsync(new PurchaseCreated
@@ -124,7 +124,7 @@ public class EitherLinqShould
             Price = purchase.Price,
             CreatedAtUtc = purchase.CreatedAtUtc
         });
-        return Either<Error, Return>.Right(Return.Default);
+        return Either<Error, Unit>.Right(Unit.Default);
     }
 
     private class Error
