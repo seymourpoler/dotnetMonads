@@ -54,12 +54,12 @@ public class MaybeAndReturnShould
 
     internal class Error(string message)
     {
-        public string Message { get; private set; }
+        public string Message { get; private set; } = message;
 
     }
 
     internal class Success(int value)
     {
-        public int Value { get; private set; }
+        public int Value { get; private set; } = value;
     }
 }
