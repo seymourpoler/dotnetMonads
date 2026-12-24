@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using Shouldly;
 using Xunit;
 
-namespace Monad.Return.Unit.Test;
+namespace Monad.Return.Test;
 
 public class ReturnExtensionsShould
 {

@@ -3,7 +3,7 @@ using Monad.Shared;
 using Shouldly;
 using Xunit;
 
-namespace Monad.Maybe.Unit.Test;
+namespace Monad.Maybe.Test;
 
 public class CheckerShould
 {

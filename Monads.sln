@@ -6,17 +6,17 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{81222FD2-A
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monad.Maybe", "src\Monad.Maybe\Monad.Maybe.csproj", "{6455491E-7A82-4AA0-BFC2-626BBC5B9E24}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monad.Maybe.Unit.Test", "test\Monad.Maybe.Unit.Test\Monad.Maybe.Unit.Test.csproj", "{DAFE5E6A-8C15-4452-BA08-059480560146}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monad.Maybe.Test", "test\Monad.Maybe.Test\Monad.Maybe.Test.csproj", "{DAFE5E6A-8C15-4452-BA08-059480560146}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monad.Either", "src\Monad.Either\Monad.Either.csproj", "{6793F082-A473-41EB-AF53-469466219B39}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monad.Either.Unit.Test", "test\Monad.Either.Unit.Test\Monad.Either.Unit.Test.csproj", "{3EC088BC-1296-4355-B9C1-2ACB289FC560}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monad.Either.Test", "test\Monad.Either.Test\Monad.Either.Test.csproj", "{3EC088BC-1296-4355-B9C1-2ACB289FC560}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monad.Shared", "src\Monad.Shared\Monad.Shared.csproj", "{886175A6-DFCA-49B6-B298-539133572E8F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monad.Return", "src\Monad.Return\Monad.Return.csproj", "{99C162BD-57F8-402B-BCE9-93D42D33B38E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monad.Return.Unit.Test", "test\Monad.Return.Unit.Test\Monad.Return.Unit.Test.csproj", "{360419CC-E6C1-43DA-8B86-6183951FD3DF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monad.Return.Test", "test\Monad.Return.Test\Monad.Return.Test.csproj", "{360419CC-E6C1-43DA-8B86-6183951FD3DF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

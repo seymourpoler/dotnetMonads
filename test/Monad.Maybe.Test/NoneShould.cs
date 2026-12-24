@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using Shouldly;
 using Xunit;
 
-namespace Monad.Maybe.Unit.Test;
+namespace Monad.Maybe.Test;
 
 public class NoneShould
 {
