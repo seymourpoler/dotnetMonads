@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Monad.Either\Monad.Either.csproj" />
+    <ProjectReference Include="..\..\src\Monad.Maybe\Monad.Maybe.csproj" />
   </ItemGroup>
 
 </Project>
